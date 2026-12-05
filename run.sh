@@ -1,8 +1,12 @@
 #!/bin/bash
 
+# The container name and the host port can be overridden
+NAME=${NAME:-overpass}
+PORT=${PORT:-8989}
+
 mkdir -p db
 
-docker rm -f overpass 2>/dev/null || true
+docker rm -f "$NAME" 2>/dev/null || true
 
 docker run -d \
   -e OVERPASS_STOP_AFTER_INIT=false \
@@ -10,6 +14,6 @@ docker run -d \
   -e OVERPASS_UPDATE_SLEEP=60 \
   -v ./db/:/db \
   -i -t \
-  --name overpass \
-  -p 8989:80 \
+  --name "$NAME" \
+  -p "$PORT:80" \
   wiktorn/overpass-api
