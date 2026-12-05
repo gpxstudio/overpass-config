@@ -16,6 +16,9 @@ Then, simply run the Docker image created by [wiktorn/Overpass-API](https://gith
 ./run.sh
 ```
 
+On the first launch, the database of the whole world is cloned from the Overpass API servers into `./db`.
+It is then kept up to date with the minutely diffs of OpenStreetMap (`OVERPASS_DIFF_URL`).
+
 ### NGINX
 
 Install Nginx:
